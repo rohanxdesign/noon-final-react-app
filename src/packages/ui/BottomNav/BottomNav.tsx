@@ -70,7 +70,12 @@ const TAB_LABELS: Record<Tab, string> = {
   cart: 'Cart',
 };
 
-const iconTransition = { duration: 0.25, ease: [0.22, 1, 0.36, 1] as const };
+// Apple-style ease (mirrors field-ds BottomNav). Same curve drives the
+// highlight scale-in, icon pop, icon crossfade, and label fade so the
+// selection reads as a single motion.
+const APPLE_EASE = [0.32, 0.72, 0, 1] as const;
+const SELECT_DURATION = 0.26;
+const iconTransition = { duration: SELECT_DURATION, ease: APPLE_EASE };
 
 export function BottomNav({
   activeTab = 'home',
@@ -128,21 +133,26 @@ export function BottomNav({
               aria-label={TAB_LABELS[id]}
               aria-current={isActive ? 'page' : undefined}
             >
-              {/* Highlight bar — animate in/out */}
+              {/* Highlight bar — scaleX 0.4 → 1 + opacity (subtler entry than 0 → 1) */}
               <motion.div
                 className="bottom-nav__highlight"
                 animate={{
-                  scaleX: isActive ? 1 : 0,
+                  scaleX: isActive ? 1 : 0.4,
                   opacity: isActive ? 1 : 0,
                 }}
                 initial={false}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] as const }}
+                transition={{ duration: SELECT_DURATION, ease: APPLE_EASE }}
                 style={{ originX: 0.5 }}
               />
 
               <div className="bottom-nav__content">
-                {/* Icon — cross-fade between default/selected */}
-                <div className="bottom-nav__icon">
+                {/* Icon — cross-fade default/selected + tiny pop on activation */}
+                <motion.div
+                  className="bottom-nav__icon"
+                  animate={{ scale: isActive ? [1, 1.08, 1] : 1 }}
+                  initial={false}
+                  transition={{ duration: SELECT_DURATION, ease: APPLE_EASE, times: [0, 0.6, 1] }}
+                >
                   {id === 'cart' && cartCount > 0 ? (
                     <span className="bottom-nav__badge-wrap">
                       <TabIcon id={id} active={isActive} />
@@ -153,7 +163,7 @@ export function BottomNav({
                   ) : (
                     <TabIcon id={id} active={isActive} />
                   )}
-                </div>
+                </motion.div>
 
                 {/* Label — animate color + weight */}
                 <motion.span
@@ -165,7 +175,7 @@ export function BottomNav({
                     fontWeight: isActive ? 700 : 500,
                   }}
                   initial={false}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: SELECT_DURATION, ease: APPLE_EASE }}
                 >
                   {TAB_LABELS[id]}
                 </motion.span>

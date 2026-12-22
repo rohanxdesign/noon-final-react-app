@@ -43,7 +43,7 @@
 .bottom-nav__highlight {
   width: 43px;
   height: 4px;
-  border-radius: 0 0 var(--radius-4, 4px) var(--radius-4, 4px);
+  border-radius: var(--radius-2, 2px);
   background: var(--color-text-action, #0f61ff);
 }
 
@@ -59,24 +59,24 @@
 
 /* Icon */
 .bottom-nav__icon {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .bottom-nav__icon svg {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
 }
 
 /* Crossfade stack — Default and Selected icons layered on top of each other */
 .bottom-nav__icon-stack {
   position: relative;
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
 }
 
 .bottom-nav__icon-layer {
